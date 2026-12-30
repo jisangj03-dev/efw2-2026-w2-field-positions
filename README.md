@@ -80,7 +80,7 @@ Every record is 512 characters. Amounts are in cents with no decimal point, righ
 
 ## Making the file from a spreadsheet
 
-[This page](https://vendor-1099-csv.musunsai.workers.dev/w2-efw2?ref=github) turns an Excel or CSV payroll list into the full file and lists rows that need fixing. It's mine, it's free right now, and the list stays in your browser.
+[This page](https://vendor-1099-csv.musunsai.workers.dev/w2-efw2?ref=github) turns an Excel or CSV payroll list into the full file and lists rows that need fixing. It's mine. Checking the list and a test file with the first 3 employees are free, the whole file is $39, and the list stays in your browser.
 
 ## Source and limits
 
