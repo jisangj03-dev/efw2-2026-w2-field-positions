@@ -76,6 +76,7 @@ Every record is 512 characters. Amounts are in cents with no decimal point, righ
 - TA, TP and TT are new box 12 codes for 2026.
 - The 2026 Social Security wage limit is $184,500 for boxes 3 and 7 together.
 - An SSN you don't have yet is written as nine zeros, not left blank.
+- The Employer Signature PIN is new for 2026: RE record, positions 319-328, written like S-123456-6. Blank unless the employer created one. If they did, SSA rejects a file without it.
 - Excel drops leading zeros from SSNs, EINs and ZIP codes.
 
 ## Making the file from a spreadsheet
