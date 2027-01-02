@@ -87,6 +87,17 @@ Every record is 512 characters. Amounts are in cents with no decimal point, righ
 
 If your payroll program made the file, [this checker](https://vendor-1099-csv.musunsai.workers.dev/efw2-checker?ref=github) reads it in the browser and lists what it finds: lines that aren't 512 characters, totals and counts that don't add up, SSNs and EINs that can't be real, a bad Employer Signature PIN. The report is free. It can also write a file with the lengths, counts and totals corrected, free up to 3 employees and $39 above that. It's mine too, and it doesn't check every field.
 
+## Adding overtime (code TT) to a finished file
+
+Box 12 code TT, qualified overtime, is required for the first time on 2026 W-2s. To put it in a file that was made without it:
+
+1. Find the employee's RW line. If the next line is RO, use it. If not, add an RO line there, with every amount field filled with zeros.
+2. Write the amount in RO 243-253, in cents. Only the extra half of time-and-a-half counts, so $45 an hour on a $30 rate is $15 an hour here.
+3. If the employer had no RU line, add one right after RT. RU 3-9 is the number of RO lines, and the code TT total goes in RU 325-339.
+4. Cash tips work the same way with code TP (RO 232-242, RU 310-324). They also need an occupation code in RW 490-492.
+
+[This page](https://vendor-1099-csv.musunsai.workers.dev/w2-code-tt?ref=github) does those steps from a spreadsheet of SSNs and amounts. It's free up to 3 employees and $39 above that.
+
 ## Source and limits
 
 The positions follow the 2026 specification [as published by the Ohio Department of Taxation](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026-2027%20NYP%20Updates/2026_W2_Specs_V1.pdf), compared with the 2025 SSA text. I haven't run a file through SSA's AccuWage. Puerto Rico and territory amounts, state (RS) records and W-2c aren't covered. Check SSA's own publication before you file. If AccuWage disagrees with a position here, please open an issue.
